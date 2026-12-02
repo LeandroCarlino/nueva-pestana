@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="obsidiana">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nueva pestaña</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="wallpaper-layer" class="wallpaper-layer" aria-hidden="true"></div>
+  <div id="wallpaper-dim" class="wallpaper-dim" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+  <canvas id="stars-canvas" class="fx-layer hidden" aria-hidden="true"></canvas>
+  <div id="grain-layer" class="fx-layer grain-layer hidden" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="date-line">
+        <span id="greeting"></span>
+        <span class="dot" aria-hidden="true"></span>
+        <span id="date-text"></span>
+      </div>
+
+      <div id="widget-weather" class="weather-pill glass hidden" aria-label="Clima">
+        <span id="weather-icon" class="weather-icon"></span>
+        <span id="weather-temp" class="weather-temp"></span>
+        <span id="weather-city" class="weather-city"></span>
+      </div>
+    </header>
+
+    <main id="workspace" class="workspace">
+      <section class="primary-col">
+        <div id="widget-clock" class="clock-block">
+          <time id="clock" class="clock" datetime=""></time>
+          <p id="mantra-text" class="mantra-text hidden"></p>
+          <div id="day-progress-wrap" class="day-progress-wrap hidden" title="Progreso del día">
+            <div class="day-progress-track">
+              <div id="day-progress-fill" class="day-progress-fill"></div>
+            </div>
+            <span id="day-progress-label" class="day-progress-label"></span>
+          </div>
+        </div>
+
+        <form id="search-form" class="search-block" autocomplete="off">
+          <div class="search-engines" role="radiogroup" aria-label="Buscador">
+            <button type="button" class="engine-btn active" data-engine="google">Google</button>
+            <button type="button" class="engine-btn" data-engine="duckduckgo">DuckDuckGo</button>
+            <button type="button" class="engine-btn" data-engine="youtube">YouTube</button>
+            <button type="button" class="engine-btn" data-engine="github">GitHub</button>
+          </div>
+          <div class="search-input-wrap glass">
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Buscar…"
+              aria-label="Buscar"
+              autofocus
+            />
+            <button type="submit" class="search-submit" aria-label="Buscar">↵</button>
+          </div>
+        </form>
+
+        <section id="widget-shortcuts" class="shortcuts-section" aria-label="Accesos">
+          <div class="section-head">
+            <div id="group-tabs" class="group-tabs" role="tablist" aria-label="Grupos de accesos"></div>
+            <button id="add-shortcut-btn" class="icon-pill" type="button" title="Agregar acceso">+</button>
+          </div>
+          <ul id="shortcuts-grid" class="shortcuts-grid"></ul>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Botones flotantes discretos (Notas + Personalizar) -->
+  <div class="fab-group">
+    <button id="notes-btn" class="fab-btn glass" type="button" title="Pendientes y notas" aria-label="Pendientes y notas">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="8" y1="13" x2="16" y2="13"></line>
+        <line x1="8" y1="17" x2="13" y2="17"></line>
+      </svg>
+      <span id="notes-badge" class="fab-badge hidden"></span>
+    </button>
+
+    <button id="settings-btn" class="fab-btn fab-settings glass" type="button" title="Personalizar" aria-label="Personalizar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Backdrop compartido para paneles desplegables -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+  <!-- Panel desplegable de Pendientes y Notas -->
+  <aside id="notes-drawer" class="drawer glass" aria-label="Pendientes y notas" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Pendientes y notas</h3>
+      <button id="notes-drawer-close" class="icon-pill" type="button" aria-label="Cerrar">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="panel-section">
+        <div class="section-head">
+          <h2>Pendientes</h2>
+          <span id="tasks-count" class="muted-meta"></span>
+        </div>
+        <form id="task-form" class="task-form" autocomplete="off">
+          <input
+            id="task-input"
+            type="text"
+            placeholder="Nuevo pendiente…"
+            aria-label="Nuevo pendiente"
+          />
+        </form>
+        <ul id="tasks-list" class="tasks-list"></ul>
+      </div>
+
+      <div class="panel-divider" aria-hidden="true"></div>
+
+      <div class="panel-section">
+        <div class="section-head">
+          <label for="scratchpad" class="section-label">Notas</label>
+        </div>
+        <textarea
+          id="scratchpad"
+          placeholder="Escribir…"
+          spellcheck="false"
+        ></textarea>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Panel lateral de personalización -->
+  <aside id="settings-drawer" class="drawer glass" aria-label="Personalización" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Personalizar</h3>
+      <button id="drawer-close" class="icon-pill" type="button" aria-label="Cerrar">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="setting-group">
+        <span class="setting-title">Tema</span>
+        <div class="theme-swatches" id="theme-swatches">
+          <button type="button" class="swatch" data-theme="obsidiana">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #16181d, #e2b76b)"></span>
+            <span>Obsidiana</span>
+          </button>
+          <button type="button" class="swatch" data-theme="nordico">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #121824, #7cc4fa)"></span>
+            <span>Nórdico</span>
+          </button>
+          <button type="button" class="swatch" data-theme="bosque">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #111a16, #7dd3a8)"></span>
+            <span>Bosque</span>
+          </button>
+          <button type="button" class="swatch" data-theme="amatista">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #171320, #c4a1ff)"></span>
+            <span>Amatista</span>
+          </button>
+          <button type="button" class="swatch" data-theme="papel">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #f3f1ec, #b4693a)"></span>
+            <span>Papel</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-title">Fondo</span>
+        <div class="wallpaper-controls">
+          <button id="upload-bg-btn" class="secondary-btn" type="button">Elegir imagen</button>
+          <button id="clear-bg-btn" class="secondary-btn" type="button">Quitar</button>
+          <input id="bg-file-input" type="file" accept="image/*" hidden />
+        </div>
+        <label class="slider-row">
+          <span>Oscuridad del fondo</span>
+          <input id="bg-dim-range" type="range" min="15" max="85" value="48" />
+        </label>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-title">Efecto ambiental</span>
+        <div class="fx-buttons" id="fx-buttons">
+          <button type="button" class="fx-btn" data-fx="none">Ninguno</button>
+          <button type="button" class="fx-btn" data-fx="stars">Estrellas</button>
+          <button type="button" class="fx-btn" data-fx="grain">Grano</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-title" for="user-name-input">Nombre</label>
+        <input id="user-name-input" class="text-input" type="text" maxlength="24" placeholder="Opcional" />
+        <label class="setting-title" for="mantra-input">Frase debajo del reloj</label>
+        <input id="mantra-input" class="text-input" type="text" maxlength="80" placeholder="Opcional" />
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-title" for="weather-city-input">Ciudad para el clima</label>
+        <div class="city-row">
+          <input id="weather-city-input" class="text-input" type="text" maxlength="40" placeholder="Ej. Buenos Aires" />
+          <button id="weather-save-btn" class="secondary-btn city-btn" type="button">OK</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-title">Widgets</span>
+        <label class="toggle-row">
+          <span>Reloj</span>
+          <input id="opt-clock" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Segundos</span>
+          <input id="opt-seconds" type="checkbox" />
+        </label>
+        <label class="toggle-row">
+          <span>Progreso del día</span>
+          <input id="opt-dayprogress" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Clima</span>
+          <input id="opt-weather" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Buscador</span>
+          <input id="opt-search" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Accesos</span>
+          <input id="opt-shortcuts" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Pendientes y notas</span>
+          <input id="opt-notes" type="checkbox" checked />
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal agregar / editar acceso -->
+  <dialog id="shortcut-dialog" class="dialog glass">
+    <form id="shortcut-form" method="dialog" class="dialog-form">
+      <h3 id="shortcut-dialog-title">Nuevo acceso</h3>
+      <label class="field">
+        <span>Nombre</span>
+        <input id="sc-name" class="text-input" type="text" required maxlength="28" placeholder="GitHub" />
+      </label>
+      <label class="field">
+        <span>URL</span>
+        <input id="sc-url" class="text-input" type="text" required placeholder="github.com" />
+      </label>
+      <label class="field">
+        <span>Grupo</span>
+        <select id="sc-group" class="text-input"></select>
+      </label>
+      <label class="field">
+        <span>O crear grupo nuevo</span>
+        <input id="sc-new-group" class="text-input" type="text" maxlength="18" placeholder="Ej. Gaming" />
+      </label>
+      <div class="dialog-actions">
+        <button id="sc-cancel" type="button" class="secondary-btn">Cancelar</button>
+        <button type="submit" class="primary-btn">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

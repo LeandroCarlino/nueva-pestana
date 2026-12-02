@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Nueva Pestaña Personal",
+  "version": "1.0.0",
+  "description": "Página de inicio minimalista, 100% local y sin rastreadores.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  }
+}
