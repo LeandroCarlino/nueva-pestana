@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="obsidiana">
+<html lang="es" data-theme="obsidiana" data-mode="dark" data-cols="4">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,12 @@
     <span class="orb orb-1"></span>
     <span class="orb orb-2"></span>
   </div>
-  <canvas id="stars-canvas" class="fx-layer hidden" aria-hidden="true"></canvas>
+  <div id="aurora-layer" class="fx-layer aurora-layer hidden" aria-hidden="true">
+    <span class="aurora-ribbon aurora-1"></span>
+    <span class="aurora-ribbon aurora-2"></span>
+    <span class="aurora-ribbon aurora-3"></span>
+  </div>
+  <canvas id="fx-canvas" class="fx-layer hidden" aria-hidden="true"></canvas>
   <div id="grain-layer" class="fx-layer grain-layer hidden" aria-hidden="true"></div>
 
   <div class="shell">
@@ -46,10 +51,10 @@
 
         <form id="search-form" class="search-block" autocomplete="off">
           <div class="search-engines" role="radiogroup" aria-label="Buscador">
-            <button type="button" class="engine-btn active" data-engine="google">Google</button>
-            <button type="button" class="engine-btn" data-engine="duckduckgo">DuckDuckGo</button>
-            <button type="button" class="engine-btn" data-engine="youtube">YouTube</button>
-            <button type="button" class="engine-btn" data-engine="github">GitHub</button>
+            <button type="button" class="engine-btn active" role="radio" aria-checked="true" data-engine="google">Google</button>
+            <button type="button" class="engine-btn" role="radio" aria-checked="false" data-engine="duckduckgo">DuckDuckGo</button>
+            <button type="button" class="engine-btn" role="radio" aria-checked="false" data-engine="youtube">YouTube</button>
+            <button type="button" class="engine-btn" role="radio" aria-checked="false" data-engine="github">GitHub</button>
           </div>
           <div class="search-input-wrap glass">
             <input
@@ -98,7 +103,7 @@
   <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
 
   <!-- Panel desplegable de Pendientes y Notas -->
-  <aside id="notes-drawer" class="drawer glass" aria-label="Pendientes y notas" aria-hidden="true">
+  <aside id="notes-drawer" class="drawer glass" aria-label="Pendientes y notas" aria-hidden="true" inert>
     <div class="drawer-head">
       <h3>Pendientes y notas</h3>
       <button id="notes-drawer-close" class="icon-pill" type="button" aria-label="Cerrar">×</button>
@@ -137,7 +142,7 @@
   </aside>
 
   <!-- Panel lateral de personalización -->
-  <aside id="settings-drawer" class="drawer glass" aria-label="Personalización" aria-hidden="true">
+  <aside id="settings-drawer" class="drawer glass" aria-label="Personalización" aria-hidden="true" inert>
     <div class="drawer-head">
       <h3>Personalizar</h3>
       <button id="drawer-close" class="icon-pill" type="button" aria-label="Cerrar">×</button>
@@ -163,23 +168,64 @@
             <span class="swatch-dot" style="background: linear-gradient(135deg, #171320, #c4a1ff)"></span>
             <span>Amatista</span>
           </button>
+          <button type="button" class="swatch" data-theme="medianoche">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #090a0d, #5b9dff)"></span>
+            <span>Medianoche</span>
+          </button>
+          <button type="button" class="swatch" data-theme="atardecer">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #1c1310, #f08c62)"></span>
+            <span>Atardecer</span>
+          </button>
+          <button type="button" class="swatch" data-theme="sakura">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #191118, #f4a6c2)"></span>
+            <span>Sakura</span>
+          </button>
+          <button type="button" class="swatch" data-theme="grafito">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #141416, #d4d4d8)"></span>
+            <span>Grafito</span>
+          </button>
           <button type="button" class="swatch" data-theme="papel">
-            <span class="swatch-dot" style="background: linear-gradient(135deg, #f3f1ec, #b4693a)"></span>
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #f3f1ec, #9a5328)"></span>
             <span>Papel</span>
+          </button>
+          <button type="button" class="swatch" data-theme="brisa">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #eef2f7, #2563eb)"></span>
+            <span>Brisa</span>
           </button>
         </div>
       </div>
 
       <div class="setting-group">
-        <span class="setting-title">Fondo</span>
+        <span class="setting-title">Fondos incluidos</span>
+        <div class="wallpaper-presets" id="wallpaper-presets">
+          <button type="button" class="wp-preset" data-preset="mountains" data-thumb="wallpapers/mountains.jpg">
+            <span>Montañas</span>
+          </button>
+          <button type="button" class="wp-preset" data-preset="forest" data-thumb="wallpapers/forest.jpg">
+            <span>Bosque</span>
+          </button>
+          <button type="button" class="wp-preset" data-preset="kyoto" data-thumb="wallpapers/kyoto.jpg">
+            <span>Kioto</span>
+          </button>
+          <button type="button" class="wp-preset" data-preset="waves" data-thumb="wallpapers/waves.jpg">
+            <span>Ondas</span>
+          </button>
+          <button type="button" class="wp-preset" data-preset="cosmos" data-thumb="wallpapers/cosmos.jpg">
+            <span>Cosmos</span>
+          </button>
+          <button type="button" class="wp-preset" data-preset="dunes" data-thumb="wallpapers/dunes.jpg">
+            <span>Dunas</span>
+          </button>
+        </div>
         <div class="wallpaper-controls">
-          <button id="upload-bg-btn" class="secondary-btn" type="button">Elegir imagen</button>
+          <button id="upload-bg-btn" class="secondary-btn" type="button">Subir imagen</button>
           <button id="clear-bg-btn" class="secondary-btn" type="button">Quitar</button>
           <input id="bg-file-input" type="file" accept="image/*" hidden />
         </div>
+        <p id="bg-status" class="field-status hidden" role="status" aria-live="polite"></p>
         <label class="slider-row">
-          <span>Oscuridad del fondo</span>
-          <input id="bg-dim-range" type="range" min="15" max="85" value="48" />
+          <span id="bg-dim-label">Oscuridad del fondo</span>
+          <input id="bg-dim-range" type="range" min="0" max="85" value="40" />
         </label>
       </div>
 
@@ -188,7 +234,21 @@
         <div class="fx-buttons" id="fx-buttons">
           <button type="button" class="fx-btn" data-fx="none">Ninguno</button>
           <button type="button" class="fx-btn" data-fx="stars">Estrellas</button>
+          <button type="button" class="fx-btn" data-fx="aurora">Aurora</button>
+          <button type="button" class="fx-btn" data-fx="fireflies">Luciérnagas</button>
+          <button type="button" class="fx-btn" data-fx="rain">Lluvia</button>
+          <button type="button" class="fx-btn" data-fx="snow">Nieve</button>
+          <button type="button" class="fx-btn" data-fx="constellation">Constelación</button>
           <button type="button" class="fx-btn" data-fx="grain">Grano</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-title">Columnas de favoritos</span>
+        <div class="cols-buttons" id="cols-buttons" role="radiogroup" aria-label="Columnas de favoritos">
+          <button type="button" class="col-btn" role="radio" aria-checked="false" data-cols="4">4</button>
+          <button type="button" class="col-btn" role="radio" aria-checked="false" data-cols="5">5</button>
+          <button type="button" class="col-btn" role="radio" aria-checked="false" data-cols="6">6</button>
         </div>
       </div>
 
@@ -205,6 +265,7 @@
           <input id="weather-city-input" class="text-input" type="text" maxlength="40" placeholder="Ej. Buenos Aires" />
           <button id="weather-save-btn" class="secondary-btn city-btn" type="button">OK</button>
         </div>
+        <p id="weather-status" class="field-status hidden" role="status" aria-live="polite"></p>
       </div>
 
       <div class="setting-group">
