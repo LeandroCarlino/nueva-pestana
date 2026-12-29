@@ -16,12 +16,12 @@
   const LIGHT_THEMES = new Set(["papel", "brisa"]);
 
   const BUILTIN_WALLPAPERS = {
-    mountains: "wallpapers/mountains.jpg",
-    forest: "wallpapers/forest.jpg",
-    kyoto: "wallpapers/kyoto.jpg",
-    waves: "wallpapers/waves.jpg",
-    cosmos: "wallpapers/cosmos.jpg",
-    dunes: "wallpapers/dunes.jpg",
+    mountains: "wallpapers/mountains.webp",
+    forest: "wallpapers/forest.webp",
+    kyoto: "wallpapers/kyoto.webp",
+    waves: "wallpapers/waves.webp",
+    cosmos: "wallpapers/cosmos.webp",
+    dunes: "wallpapers/dunes.webp",
   };
 
   const DEFAULT_PREFS = {
